@@ -1,0 +1,42 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: data/raw/Sociodemograficas_mo.csv
+      hash: md5
+      md5: d0683ae1970750ee806eefddd33b221b
+      size: 497169
+    - path: src/prepare.py
+      hash: md5
+      md5: 44eeb5390c77d125f9ebf5587f6220db
+      size: 265
+    outs:
+    - path: data/interim/Sociodemograficas_clean.csv
+      hash: md5
+      md5: d793df247aba75236ba6c1ad17cdbda4
+      size: 494194
+  train:
+    cmd: python src/train.py --params params.yaml
+    deps:
+    - path: data/interim/Sociodemograficas_clean.csv
+      hash: md5
+      md5: d793df247aba75236ba6c1ad17cdbda4
+      size: 494194
+    - path: params.yaml
+      hash: md5
+      md5: 27444488497a7b0cbb0190cc8837246c
+      size: 138
+    - path: src/train.py
+      hash: md5
+      md5: ebdffefad3950a25fd5455eed08f65cf
+      size: 2313
+    outs:
+    - path: metrics/train.json
+      hash: md5
+      md5: 80946c333ff99721106a5a166bf667a4
+      size: 35
+    - path: models/model.pkl
+      hash: md5
+      md5: e3500462f67052b1a1025617adfbb23c
+      size: 2807705

@@ -1,0 +1,21 @@
+
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+      - data/raw/Sociodemograficas_mo.csv
+      - src/prepare.py
+    outs:
+      - data/interim/Sociodemograficas_clean.csv
+
+  train:
+    cmd: python src/train.py --params params.yaml
+    deps:
+      - data/interim/Sociodemograficas_clean.csv
+      - src/train.py
+      - params.yaml
+    outs:
+      - models/model.pkl
+    metrics:
+      - metrics/train.json:
+          cache: false
